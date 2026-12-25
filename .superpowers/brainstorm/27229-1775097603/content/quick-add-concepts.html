@@ -1,0 +1,131 @@
+<h2>Quick-Add Expense — Concept Directions</h2>
+<p class="subtitle">Which approach feels right for fast expense entry on mobile?</p>
+
+<div class="cards">
+
+  <!-- Option A -->
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#f8fafc;padding:16px;display:flex;gap:12px;align-items:flex-start;justify-content:center">
+      <!-- Phone mockup A -->
+      <div style="width:160px;background:#fff;border-radius:20px;box-shadow:0 4px 20px rgba(0,0,0,0.15);overflow:hidden;font-family:sans-serif">
+        <!-- Header with category dropdown -->
+        <div style="background:#2563eb;color:#fff;padding:10px 12px;display:flex;align-items:center;justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.2);border-radius:8px;padding:4px 8px;font-size:11px">
+            🛒 <span>Groceries</span> <span>▾</span>
+          </div>
+          <span style="font-size:11px;opacity:0.8">Today</span>
+        </div>
+        <!-- Amount display -->
+        <div style="padding:16px 12px 8px;text-align:center">
+          <div style="font-size:28px;font-weight:700;color:#1e293b">$<span style="border-bottom:2px solid #2563eb">42</span></div>
+          <div style="font-size:10px;color:#94a3b8;margin-top:2px">tap to type</div>
+        </div>
+        <!-- Slider -->
+        <div style="padding:0 12px 12px">
+          <div style="position:relative;height:6px;background:#e2e8f0;border-radius:3px;margin:8px 0">
+            <div style="position:absolute;left:0;width:40%;height:100%;background:#2563eb;border-radius:3px"></div>
+            <div style="position:absolute;left:40%;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;background:#2563eb;border-radius:50%;box-shadow:0 1px 4px rgba(37,99,235,0.4)"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:9px;color:#94a3b8">
+            <span>$0</span><span>$500</span>
+          </div>
+        </div>
+        <!-- Note field -->
+        <div style="padding:0 12px 12px">
+          <div style="background:#f8fafc;border-radius:8px;padding:6px 10px;font-size:11px;color:#94a3b8">Note (optional)...</div>
+        </div>
+        <!-- Add button -->
+        <div style="padding:0 12px 14px">
+          <div style="background:#2563eb;color:#fff;border-radius:10px;padding:10px;text-align:center;font-size:12px;font-weight:600">Add Expense</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Slider + Category Header</h3>
+      <p>Category picker lives in the header bar. Big amount display with a slider for quick rough values, tap to type exact. Only one optional note field below.</p>
+    </div>
+  </div>
+
+  <!-- Option B -->
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#f8fafc;padding:16px;display:flex;gap:12px;align-items:flex-start;justify-content:center">
+      <!-- Phone mockup B: FAB + bottom sheet -->
+      <div style="width:160px;background:#fff;border-radius:20px;box-shadow:0 4px 20px rgba(0,0,0,0.15);overflow:hidden;font-family:sans-serif;position:relative">
+        <!-- Expense list (background context) -->
+        <div style="background:#f1f5f9;padding:10px 12px;font-size:10px;color:#64748b;font-weight:600">EXPENSES</div>
+        <div style="padding:8px 12px;border-bottom:1px solid #f1f5f9">
+          <div style="font-size:11px;font-weight:500;color:#1e293b">Grocery run</div>
+          <div style="font-size:10px;color:#94a3b8">🛒 $67.40</div>
+        </div>
+        <div style="padding:8px 12px;border-bottom:1px solid #f1f5f9">
+          <div style="font-size:11px;font-weight:500;color:#1e293b">Uber to airport</div>
+          <div style="font-size:10px;color:#94a3b8">🚗 $34.00</div>
+        </div>
+        <!-- Bottom sheet (half-open) -->
+        <div style="background:#fff;border-top-left-radius:16px;border-top-right-radius:16px;box-shadow:0 -4px 20px rgba(0,0,0,0.15);padding:10px 12px">
+          <div style="width:28px;height:3px;background:#cbd5e1;border-radius:2px;margin:0 auto 10px"></div>
+          <!-- Category row -->
+          <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap">
+            <span style="background:#dbeafe;color:#2563eb;border-radius:20px;padding:3px 8px;font-size:10px;font-weight:500">🛒 Groceries</span>
+            <span style="background:#f1f5f9;color:#64748b;border-radius:20px;padding:3px 8px;font-size:10px">🍽 Dining</span>
+            <span style="background:#f1f5f9;color:#64748b;border-radius:20px;padding:3px 8px;font-size:10px">+more</span>
+          </div>
+          <!-- Amount + note in one line -->
+          <div style="display:flex;gap:6px;margin-bottom:8px">
+            <div style="background:#f8fafc;border-radius:8px;padding:6px 8px;font-size:14px;font-weight:700;color:#1e293b;flex:0 0 auto">$42</div>
+            <div style="background:#f8fafc;border-radius:8px;padding:6px 8px;font-size:11px;color:#94a3b8;flex:1">Note...</div>
+          </div>
+          <div style="background:#2563eb;color:#fff;border-radius:10px;padding:8px;text-align:center;font-size:12px;font-weight:600">+ Add</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — Bottom Sheet + Category Pills</h3>
+      <p>Expenses list stays visible. Tap + to slide up a compact bottom sheet. Category as tappable pills (most-used first). Amount + note on one line. No modal overlay.</p>
+    </div>
+  </div>
+
+  <!-- Option C -->
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#f8fafc;padding:16px;display:flex;gap:12px;align-items:flex-start;justify-content:center">
+      <!-- Phone mockup C: inline at top -->
+      <div style="width:160px;background:#fff;border-radius:20px;box-shadow:0 4px 20px rgba(0,0,0,0.15);overflow:hidden;font-family:sans-serif">
+        <!-- Inline quick-add at the top -->
+        <div style="background:#fff;padding:10px 12px;border-bottom:2px solid #2563eb">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
+            <div style="background:#f1f5f9;border-radius:8px;padding:4px 8px;font-size:10px;color:#2563eb;font-weight:500;display:flex;align-items:center;gap:3px">🛒 <span>▾</span></div>
+            <div style="font-size:10px;color:#94a3b8;flex:1;text-align:right">Today ▾</div>
+          </div>
+          <!-- Slider amount -->
+          <div style="text-align:center;font-size:26px;font-weight:700;color:#1e293b;margin-bottom:6px">$<span style="color:#2563eb">85</span></div>
+          <div style="position:relative;height:20px;display:flex;align-items:center;margin-bottom:8px">
+            <div style="height:5px;background:#e2e8f0;border-radius:3px;width:100%;position:relative">
+              <div style="position:absolute;left:0;width:60%;height:100%;background:#2563eb;border-radius:3px"></div>
+              <div style="position:absolute;left:60%;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;background:#2563eb;border-radius:50%;box-shadow:0 1px 6px rgba(37,99,235,0.5)"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <div style="flex:1;background:#f8fafc;border-radius:8px;padding:5px 8px;font-size:10px;color:#94a3b8">Note...</div>
+            <div style="background:#2563eb;color:#fff;border-radius:8px;padding:5px 10px;font-size:11px;font-weight:600">+</div>
+          </div>
+        </div>
+        <!-- Expense list below -->
+        <div style="padding:8px 12px;border-bottom:1px solid #f1f5f9">
+          <div style="font-size:11px;font-weight:500;color:#1e293b">Grocery run</div>
+          <div style="font-size:10px;color:#94a3b8">🛒 $67.40 · Today</div>
+        </div>
+        <div style="padding:8px 12px">
+          <div style="font-size:11px;font-weight:500;color:#1e293b">Uber to airport</div>
+          <div style="font-size:10px;color:#94a3b8">🚗 $34.00 · Yesterday</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C — Always-Visible Quick-Add Strip</h3>
+      <p>No modal or sheet. A compact input strip lives at the top of the Expenses page: category dropdown, slider + amount, note, and a + button all in one always-visible bar.</p>
+    </div>
+  </div>
+
+</div>
+
+<p class="subtitle" style="margin-top:16px">All three drop: Merchant, Payment Method, Beneficiary, and explicit Date from the primary flow. These move to an "Advanced" expandable section for when you need them.</p>

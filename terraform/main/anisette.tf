@@ -56,3 +56,46 @@ output "anisette_server_url" {
   description = "Public anisette server URL — paste this into AltStore Classic 2.3+ Settings → Anisette Server."
   value       = google_cloud_run_v2_service.anisette.uri
 }
+
+# Custom domain: anisette.blueelephants.org → Cloud Run anisette service.
+#
+# IMPORTANT: Must be created manually first (same caveat as the MCP mapping):
+# the CI service account is not a verified Google Search Console owner of
+# blueelephants.org, so it cannot create new domain mappings. One-time bootstrap:
+#
+#   gcloud beta run domain-mappings create \
+#     --service=anisette-server \
+#     --domain=anisette.blueelephants.org \
+#     --region=us-central1 \
+#     --project=personal-projects-473219
+#   terraform import google_cloud_run_domain_mapping.anisette \
+#     us-central1/anisette.blueelephants.org
+#
+# After import, CI can manage it normally.
+resource "google_cloud_run_domain_mapping" "anisette" {
+  name     = "anisette.blueelephants.org"
+  location = var.region
+
+  metadata {
+    namespace = var.project_id
+  }
+
+  spec {
+    route_name = google_cloud_run_v2_service.anisette.name
+  }
+
+  depends_on = [google_project_service.run]
+}
+
+# Cloudflare DNS — anisette subdomain CNAME to Google's hosted runtime.
+# proxied=false: anisette doesn't need Cloudflare Access; phones hit it directly.
+resource "cloudflare_record" "anisette_cname" {
+  zone_id = var.cloudflare_zone_id
+  name    = "anisette"
+  type    = "CNAME"
+  content = "ghs.googlehosted.com"
+  proxied = false
+  ttl     = 300
+
+  depends_on = [google_cloud_run_domain_mapping.anisette]
+}

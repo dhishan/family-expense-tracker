@@ -110,7 +110,7 @@ function getMerchantSuggestions(query: string, pastMerchants: string[]): string[
 
 ### Schema impact
 - **No new Firestore fields needed** — `description` field already exists, `merchant` already exists
-- `payment_method` field: **keep in DB** (existing data has it), just stop collecting it in the UI — backend defaults it to `"other"` if omitted or frontend sends `"other"` always
+- `payment_method` field: **keep in DB** (existing data has it), just stop collecting it in the UI — frontend always sends `"credit"` silently
 - No migration needed
 
 ---
